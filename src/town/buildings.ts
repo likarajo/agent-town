@@ -331,6 +331,33 @@ const gym: Design = {
   },
 };
 
+const vaultPlinth: Box = { u0: -0.4, u1: 0.4, v0: -0.36, v1: 0.36, z0: 0, z1: 3 };
+const vaultHall: Box = { u0: -0.36, u1: 0.36, v0: -0.32, v1: 0.32, z0: 3, z1: 28 };
+
+const vault: Design = {
+  extent: [0.4, 0.36],
+  height: 36,
+  flag: [0.3, -0.26, 28],
+  pole: 14,
+  paint(p, accent, lit) {
+    const stone = tinted(accent, '#d5d2cc', 0.2);
+    p.box(vaultPlinth, shadeHex(stone, -0.08));
+    p.box(vaultHall, stone);
+    p.parapet(vaultHall, stone);
+    // Recessed round door on the front; the ring brightens when there are recent commits.
+    p.facePatch(vaultHall, 'left', 0.28, 0.72, 3, 24, shadeHex(stone, -0.45));
+    const [dx, dy] = middle(p.patch(vaultHall, 'left', 0.32, 0.68, 5, 22));
+    p.ellipse(dx, dy, 5.2, 6.2, lit ? p.lit(shadeHex(accent, 0.25)) : p.lit(shadeHex(stone, -0.15)));
+    p.ellipse(dx, dy, 3.6, 4.2, p.lit('#2b3036'));
+    p.ellipse(dx, dy, 1.6, 1.6, p.lit('#c4b08a'));
+    // Narrow vents on the side; they light up with recent commits.
+    p.windows(vaultHall, 'right', 4, 1, 16, 22, lit);
+    p.box({ u0: -0.06, u1: 0.06, v0: -0.06, v1: 0.06, z0: 28, z1: 33 }, shadeHex(stone, -0.1));
+    const [lx, ly] = p.at(0, 0, 34);
+    p.ellipse(lx, ly, 2.2, 1.4, lit ? p.lit('#f0e0a8') : p.lit('#9aa0a6'));
+  },
+};
+
 const office: Box = { u0: -0.3, u1: 0.3, v0: -0.3, v1: 0.3, z0: 0, z1: 40 };
 
 const generic: Design = {
@@ -381,6 +408,8 @@ export const SHAPES = {
   residence,
   gymHall,
   billboard,
+  vaultPlinth,
+  vaultHall,
   office,
 } as const;
 
@@ -395,6 +424,7 @@ const DESIGNS: Record<BuildingType, Design> = {
   bank,
   consulate,
   gym,
+  vault,
   generic,
 };
 

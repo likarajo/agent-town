@@ -538,6 +538,30 @@ function gym(accent: string): Model {
   return assemble({ kit, windows: kit.finish(), height: 34 * U, flag: flagOf(designOf('gym')), accent });
 }
 
+function vault(accent: string): Model {
+  const { vaultHall, vaultPlinth } = SHAPES;
+  const kit = new Kit();
+  const stone = tinted(accent, '#d5d2cc', 0.2);
+  kit.lot('#c5c4c0');
+  kit.box(vaultPlinth, shadeHex(stone, -0.08));
+  kit.box(vaultHall, stone);
+  kit.parapet(vaultHall, stone);
+  // Recessed round door with a brass wheel on the front.
+  kit.paint(vaultHall, '+v', 0.28, 0.72, 3, 24, shadeHex(stone, -0.45));
+  const doorY = 13.5 * U;
+  const doorZ = vaultHall.v1 * A + 0.05;
+  kit.mesh(new THREE.CircleGeometry(1.7, 24).translate(0, doorY, doorZ), matte('#2b3036'), false);
+  kit.mesh(new THREE.TorusGeometry(0.45, 0.07, 8, 16).translate(0, doorY, doorZ + 0.04), matte('#c4b08a'), false);
+  kit.mesh(new THREE.BoxGeometry(0.9, 0.08, 0.08).translate(0, doorY, doorZ + 0.04), matte('#c4b08a'), false);
+  kit.mesh(new THREE.BoxGeometry(0.08, 0.9, 0.08).translate(0, doorY, doorZ + 0.04), matte('#c4b08a'), false);
+  for (const face of ['+u', '-u', '-v'] as Face[]) kit.windows(vaultHall, face, 4, 1, 16, 22);
+  kit.box({ u0: -0.06, u1: 0.06, v0: -0.06, v1: 0.06, z0: 28, z1: 33 }, shadeHex(stone, -0.1));
+  kit.cylinder(0, 0, 0.07, 33, 36, '#9aa0a6', 10);
+  // The lantern glass lights up with recent commits.
+  kit.glass.push(new THREE.SphereGeometry(0.55, 10, 8).translate(0, 35 * U, 0));
+  return assemble({ kit, windows: kit.finish(), height: 36 * U, flag: flagOf(designOf('vault')), accent });
+}
+
 function generic(accent: string): Model {
   const { office } = SHAPES;
   const kit = new Kit();
@@ -640,6 +664,7 @@ const BUILDERS: Record<Exclude<BuildingType, 'plaza'>, (accent: string) => Model
   bank,
   consulate,
   gym,
+  vault,
   generic,
 };
 

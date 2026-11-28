@@ -72,6 +72,18 @@ describe('buildTown', () => {
     }
   });
 
+  it("gives a vault its own home plot, colour and label", () => {
+    const town = buildTown([bot('Cipher', 'vault', { job: 'Digital Privacy', section: 'privacy' })]);
+    const cipher = town.buildings[0];
+    expect([cipher.buildingType, cipher.label, cipher.accent, [cipher.q, cipher.r]]).toEqual([
+      'vault',
+      'Vault',
+      ARCHITECTURE.vault.accent,
+      [...ARCHITECTURE.vault.plot],
+    ]);
+    expect(cipher.wikiSection).toBe('privacy');
+  });
+
   it('gives unknown and missing building types the one generic look, labelled with their value', () => {
     const [nova, pip] = buildTown([bot('Nova', 'observatory'), bot('Pip')]).buildings;
     expect([nova.buildingType, nova.label, nova.accent]).toEqual(['generic', 'Observatory', ARCHITECTURE.generic.accent]);
