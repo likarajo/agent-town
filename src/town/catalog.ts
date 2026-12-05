@@ -18,6 +18,7 @@ export const ARCHITECTURE = {
   bank: { label: 'Bank', accent: '#7a6bb0', plot: [13, 13] },
   consulate: { label: 'Consulate', accent: '#4a7c9b', plot: [6, 14] },
   gym: { label: 'Gym', accent: '#c45c5c', plot: [14, 10] },
+  vault: { label: 'Vault', accent: '#4e5d6c', plot: [3, 7] },
   /** Any Building value not listed above. */
   generic: { label: 'Office', accent: '#a3916b', plot: null },
 } as const satisfies Record<string, { label: string; accent: string; plot: Plot | null }>;

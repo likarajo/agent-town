@@ -41,7 +41,7 @@ npm run preview  # preview the production build
 
    - **Bot** (required): the name on the building.
    - **Job:** shown under the name.
-   - **Building:** `plaza`, `townhall`, `workshop`, `printshop`, `lab`, `realty`, `depot`, `bank`, `consulate` or `gym`. Anything else gets a plain building labelled with that word.
+   - **Building:** `plaza`, `townhall`, `workshop`, `printshop`, `lab`, `realty`, `depot`, `bank`, `consulate`, `gym` or `vault`. Anything else gets a plain building labelled with that word.
    - **Section:** the bot's folder in the second-brain repo. The building shows that folder's `index.md` and its recent commits.
    - **Repos:** comma-separated `owner/name` repos whose open pull requests and recent commits show on the building.
 2. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) with read-only **Contents** and **Pull requests** access to the second-brain repo and every repo in the roster.
